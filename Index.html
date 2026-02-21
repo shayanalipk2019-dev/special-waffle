@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DARKZ | HIGH-END BUILDER</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@300;600;800&display=swap');
+        
+        :root {
+            --red: #ff0033;
+            --bg: #020202;
+            --card: #080808;
+            --border: #151515;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow: hidden;
+        }
+
+        .cyber-panel {
+            background: linear-gradient(145deg, #0a0a0a 0%, #030303 100%);
+            border: 1px solid var(--border);
+        }
+
+        .red-glow-text { text-shadow: 0 0 15px rgba(255, 0, 51, 0.6); }
+        
+        /* Black Hole Physics */
+        .black-hole {
+            position: fixed; width: 0; height: 0;
+            background: radial-gradient(circle, #000 10%, #ff0033 40%, #000 60%, transparent 80%);
+            border-radius: 50%; z-index: 9999; pointer-events: none;
+            box-shadow: 0 0 100px #000;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .suck-animation { animation: event-horizon 0.6s forwards cubic-bezier(0.6, -0.28, 0.735, 0.045); }
+        @keyframes event-horizon {
+            to { transform: scale(0) rotate(1080deg); opacity: 0; filter: blur(30px); }
+        }
+
+        .sword-slash {
+            position: fixed; top: 50%; left: 50%; width: 300%; height: 8px;
+            background: #fff; box-shadow: 0 0 60px #fff; z-index: 10001;
+            transform: translate(-50%, -50%) rotate(-45deg) scaleX(0);
+        }
+        .slash-active { animation: slash-vfx 0.4s forwards linear; }
+        @keyframes slash-vfx {
+            0% { scaleX: 0; opacity: 1; }
+            50% { scaleX: 1; opacity: 1; }
+            100% { scaleX: 1; opacity: 0; }
+        }
+
+        .github-raw-container {
+            background: #0d1117; font-family: 'JetBrains Mono', monospace;
+            border: 1px solid #30363d; border-radius: 8px;
+        }
+
+        input:focus { border-color: var(--red) !important; outline: none; }
+    </style>
+</head>
+<body class="flex h-screen">
+
+    <div class="w-80 border-r border-zinc-900 bg-black flex flex-col p-6">
+        <div class="flex items-center gap-3 mb-10 group">
+            <div class="w-10 h-10 bg-red-600 flex items-center justify-center rounded shadow-[0_0_20px_#ff0033]">
+                <i class="fas fa-biohazard text-xl"></i>
+            </div>
+            <h1 class="text-2xl font-black tracking-tighter red-glow-text">DARKZ <span class="text-red-600">PRO</span></h1>
+        </div>
+
+        <div class="space-y-6 flex-1 overflow-y-auto pr-2">
+            <div>
+                <p class="text-[10px] font-black text-zinc-600 uppercase tracking-widest mb-4">Core Config</p>
+                <div class="space-y-3">
+                    <input type="text" id="win_title" oninput="updateUI()" placeholder="Hub Title" value="Darkz Hub" class="w-full bg-zinc-900 border border-zinc-800 p-3 rounded-lg text-sm">
+                    <input type="text" id="win_author" placeholder="Author" value="Sigma" class="w-full bg-zinc-900 border border-zinc-800 p-3 rounded-lg text-sm">
+                    <input type="text" id="win_icon" placeholder="Icon (Lucide name)" value="door-open" class="w-full bg-zinc-900 border border-zinc-800 p-3 rounded-lg text-sm">
+                </div>
+            </div>
+
+            <div>
+                <p class="text-[10px] font-black text-zinc-600 uppercase tracking-widest mb-4">Add Elements</p>
+                <div class="grid grid-cols-1 gap-2">
+                    <button onclick="add('Tab')" class="flex items-center gap-3 p-4 bg-zinc-900 border border-zinc-800 rounded-xl hover:border-red-600 transition group">
+                        <i class="fas fa-folder text-red-500 group-hover:scale-110 transition"></i>
+                        <span class="text-sm font-bold">New Tab</span>
+                    </button>
+                    <button onclick="add('Button')" class="flex items-center gap-3 p-4 bg-zinc-900 border border-zinc-800 rounded-xl hover:border-red-600 transition group">
+                        <i class="fas fa-mouse-pointer text-red-500 group-hover:scale-110 transition"></i>
+                        <span class="text-sm font-bold">Add Button</span>
+                    </button>
+                    <button onclick="add('Toggle')" class="flex items-center gap-3 p-4 bg-zinc-900 border border-zinc-800 rounded-xl hover:border-red-600 transition group">
+                        <i class="fas fa-toggle-on text-red-500 group-hover:scale-110 transition"></i>
+                        <span class="text-sm font-bold">Add Toggle</span>
+                    </button>
+                    <button onclick="add('Slider')" class="flex items-center gap-3 p-4 bg-zinc-900 border border-zinc-800 rounded-xl hover:border-red-600 transition group">
+                        <i class="fas fa-sliders text-red-500 group-hover:scale-110 transition"></i>
+                        <span class="text-sm font-bold">Add Slider</span>
+                    </button>
+                    <button onclick="add('Tag')" class="flex items-center gap-3 p-4 bg-red-950/20 border border-red-600/30 rounded-xl hover:bg-red-600 transition group">
+                        <i class="fas fa-microchip text-red-500 group-hover:text-white transition"></i>
+                        <span class="text-sm font-bold">FPS & Ping Tags</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="pt-4 border-t border-zinc-900">
+                <p class="text-[10px] font-black text-zinc-600 uppercase tracking-widest mb-4">Key System</p>
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-bold">Enable Security</span>
+                    <input type="checkbox" id="key_on" class="accent-red-600 scale-125">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex-1 flex flex-col bg-[#050505]">
+        <header class="h-20 border-b border-zinc-900 flex items-center justify-between px-10 bg-black/50">
+            <div class="flex items-center gap-4">
+                <div class="w-3 h-3 rounded-full bg-red-600 animate-pulse"></div>
+                <h2 id="live_title" class="text-lg font-black italic tracking-tighter">DARKZ HUB.LUA</h2>
+            </div>
+            <button onclick="runExport()" class="bg-red-600 hover:bg-red-700 text-white px-10 py-3 rounded-full font-black text-xs tracking-widest shadow-[0_0_30px_rgba(255,0,51,0.3)] transition transform hover:scale-105">
+                GENERATE SOURCE
+            </button>
+        </header>
+
+        <div class="flex-1 p-12 overflow-y-auto" id="editor_canvas">
+            <div id="element_list" class="max-w-4xl mx-auto space-y-4">
+                </div>
+        </div>
+    </div>
+
+    <div id="export_overlay" class="fixed inset-0 bg-black z-[9999] hidden flex flex-col items-center justify-center p-20">
+        <div id="void_bh" class="black-hole"></div>
+        <div id="void_slash" class="sword-slash"></div>
+        <h3 id="void_status" class="text-5xl font-black italic text-white z-10 red-glow-text mb-10"></h3>
+
+        <div id="github_viewer" class="hidden w-full h-full flex flex-col z-20">
+            <div class="flex justify-between items-center bg-[#161b22] p-4 rounded-t-lg border-x border-t border-[#30363d]">
+                <div class="flex items-center gap-3">
+                    <i class="fab fa-github text-xl"></i>
+                    <span class="text-sm font-mono text-zinc-400">raw.githubusercontent.com / <span class="text-white">DarkzBuilder.lua</span></span>
+                </div>
+                <button onclick="location.reload()" class="text-red-500 font-black text-xs hover:underline">EXIT TERMINAL</button>
+            </div>
+            <textarea id="final_code" readonly class="github-raw-container flex-1 p-8 text-green-400 text-sm outline-none resize-none"></textarea>
+        </div>
+    </div>
+
+    <script>
+        let elements = [];
+        let tabCount = 0;
+
+        function updateUI() {
+            const val = document.getElementById('win_title').value || "DARKZ";
+            document.getElementById('live_title').innerText = val.toUpperCase() + ".LUA";
+        }
+
+        function add(type) {
+            const id = Date.now();
+            let varName = `Poop${type}${elements.length}`;
+            if(type === 'Tab') { tabCount++; varName = `Tab${tabCount}`; }
+            
+            const el = { id, type, varName, label: `My ${type}` };
+            elements.push(el);
+
+            const div = document.createElement('div');
+            div.id = `node-${id}`;
+            div.className = "bg-zinc-950 border border-zinc-900 p-6 rounded-2xl flex items-center justify-between group hover:border-red-600 transition-all";
+            div.innerHTML = `
+                <div class="flex items-center gap-8">
+                    <div class="p-4 bg-black rounded-lg text-red-500 border border-zinc-800">
+                        <i class="fas fa-${type === 'Tab' ? 'folder-open' : 'cube'}"></i>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] text-red-600 font-black">VAR:</span>
+                            <input type="text" oninput="elements.find(e=>e.id===${id}).varName=this.value" value="${varName}" class="bg-transparent text-zinc-400 font-mono text-xs border-none p-0 w-32 focus:ring-0">
+                        </div>
+                        <input type="text" oninput="elements.find(e=>e.id===${id}).label=this.value" value="${el.label}" class="bg-transparent text-2xl font-black text-white outline-none border-none p-0 focus:ring-0">
+                    </div>
+                </div>
+                <button onclick="removeNode(${id})" class="opacity-0 group-hover:opacity-100 p-4 text-zinc-700 hover:text-red-600 transition">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+            `;
+            document.getElementById('element_list').appendChild(div);
+        }
+
+        function removeNode(id) {
+            const el = document.getElementById(`node-${id}`);
+            const bh = document.getElementById('void_bh');
+            const rect = el.getBoundingClientRect();
+
+            bh.style.left = (rect.left + rect.width/2) + 'px';
+            bh.style.top = (rect.top + rect.height/2) + 'px';
+            bh.style.width = '180px'; bh.style.height = '180px';
+            bh.style.transform = 'translate(-50%, -50%)';
+            el.classList.add('suck-animation');
+
+            setTimeout(() => {
+                el.remove();
+                bh.style.width = '0'; bh.style.height = '0';
+                elements = elements.filter(e => e.id !== id);
+            }, 600);
+        }
+
+        async function runExport() {
+            const overlay = document.getElementById('export_overlay');
+            const status = document.getElementById('void_status');
+            const bh = document.getElementById('void_bh');
+            const slash = document.getElementById('void_slash');
+
+            overlay.style.display = 'flex';
+            const logs = ["BUILDING SCRIPT...", "PLEASE WAIT...", "FIGHTING THE BLACKHOLE..."];
+            
+            for(let l of logs) {
+                status.innerText = l;
+                await new Promise(r => setTimeout(r, 900));
+            }
+
+            bh.style.left = '50%'; bh.style.top = '50%';
+            bh.style.width = '800px'; bh.style.height = '800px';
+            bh.style.transform = 'translate(-50%, -50%)';
+            await new Promise(r => setTimeout(r, 800));
+
+            slash.classList.add('slash-active');
+            await new Promise(r => setTimeout(r, 300));
+            
+            bh.style.opacity = '0';
+            status.style.display = 'none';
+            generateFinalLua();
+        }
+
+        function generateFinalLua() {
+            const title = document.getElementById('win_title').value;
+            const auth = document.getElementById('win_author').value;
+            const icon = document.getElementById('win_icon').value;
+            const keyOn = document.getElementById('key_on').checked;
+
+            let l = `local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()\n\n`;
+            
+            l += `local Window = WindUI:CreateWindow({\n    Title = "${title}",\n    Icon = "${icon}",\n    Author = "${auth}",\n`;
+            
+            if(keyOn) {
+                l += `    KeySystem = {\n        Note = "Example Key System. With platoboost, etc.",\n        API = {{\n            Title = "Platoboost",\n            Type = "platoboost",\n            ServiceId = 1234,\n            Secret = "platoboost-secret"\n        }}\n    }\n`;
+            }
+            l += `})\n\n`;
+
+            // Always add Tag Logic immediately after Window as per user requirement
+            if(elements.some(e => e.type === 'Tag')) {
+                l += `local FPSTag = Window:Tag({Title = "FPS: 0", Color = Color3.fromRGB(100, 150, 255)})\n\n`;
+                l += `local RunService = game:GetService("RunService")\nlocal lastUpdate = tick()\nlocal frameCount = 0\n\nRunService.RenderStepped:Connect(function()\n    frameCount = frameCount + 1\n    local now = tick()\n    if now - lastUpdate >= 1 then\n        local fps = math.floor(frameCount / (now - lastUpdate))\n        FPSTag:SetTitle("FPS: " .. fps)\n        if fps >= 50 then FPSTag:SetColor(Color3.fromRGB(0, 255, 0))\n        elseif fps >= 30 then FPSTag:SetColor(Color3.fromRGB(255, 200, 0))\n        else FPSTag:SetColor(Color3.fromRGB(255, 0, 0)) end\n        frameCount = 0\n        lastUpdate = now\n    end\nend)\n\n`;
+                l += `local PingTag = Window:Tag({Title = "Ping: 0ms", Color = Color3.fromRGB(100, 200, 255)})\n\ntask.spawn(function()\n    while true do\n        local success, ping = pcall(function()\n            local Stats = game:GetService("Stats")\n            local pingValue = Stats.Network.ServerStatsItem["Data Ping"]:GetValue()\n            return math.floor(pingValue)\n        end)\n        if success and ping then\n            PingTag:SetTitle("Ping: " .. ping .. "ms")\n            if ping <= 50 then PingTag:SetColor(Color3.fromRGB(0, 255, 0))\n            elseif ping <= 100 then PingTag:SetColor(Color3.fromRGB(255, 200, 0))\n            elseif ping <= 200 then PingTag:SetColor(Color3.fromRGB(255, 150, 0))\n            else PingTag:SetColor(Color3.fromRGB(255, 0, 0)) end\n        end\n        task.wait(2)\n    end\nend)\n\n`;
+            }
+
+            let lastTab = null;
+            elements.forEach(e => {
+                if(e.type === 'Tab') {
+                    l += `local ${e.varName} = Window:Tab({\n    Title = "${e.label}",\n    Icon = "home"\n})\n\n`;
+                    lastTab = e.varName;
+                } else if (e.type !== 'Tag' && lastTab) {
+                    l += `local ${e.varName} = ${lastTab}:${e.type}({\n    Title = "${e.label}",\n    Desc = "Description for ${e.label}",\n    Callback = function(v)\n        print("${e.label} state:", v)\n    end\n})\n\n`;
+                }
+            });
+
+            document.getElementById('final_code').value = l;
+            document.getElementById('github_viewer').style.display = 'flex';
+        }
+    </script>
+</body>
+  </html>
